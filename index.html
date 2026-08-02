@@ -1,0 +1,598 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FootBase | Mercado da Bola, Rumores & Valores de Mercado</title>
+    <!-- Favicon -->
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>⚽</text></svg>">
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;0,9..40,600;0,9..40,700;1,9..40,400&family=Oswald:wght@400;500;600;700&family=Space+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Local Stylesheet -->
+    <link rel="stylesheet" href="style.css">
+    <!-- Ionicons CDN -->
+    <script type="module" src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.esm.js"></script>
+    <script nomodule src="https://unpkg.com/ionicons@7.1.0/dist/ionicons/ionicons.js"></script>
+    <!-- Lucide Icons CDN -->
+    <script src="https://unpkg.com/lucide@latest"></script>
+</head>
+<body>
+
+    <!-- Header / Navbar -->
+    <header class="navbar-wrapper">
+        <div class="navbar-container container">
+            <!-- Logo -->
+            <a href="#" class="logo-area">
+                <div class="logo-icon">
+                    <svg class="custom-logo-svg" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+                        <path d="M50 16 L82 33 L82 70 L50 87 L18 70 L18 33 Z" stroke="currentColor" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+                        <polygon points="50,16 82,33 50,50 18,33" fill="currentColor" fill-opacity="0.35"/>
+                        <line x1="50" y1="50" x2="50" y2="87" stroke="currentColor" stroke-width="5"/>
+                        <line x1="50" y1="50" x2="82" y2="70" stroke="currentColor" stroke-width="5"/>
+                        <line x1="50" y1="50" x2="18" y2="70" stroke="currentColor" stroke-width="5"/>
+                        <circle cx="50" cy="87" r="5.5" fill="currentColor"/>
+                        <circle cx="18" cy="70" r="5.5" fill="currentColor"/>
+                        <circle cx="82" cy="70" r="5.5" fill="currentColor"/>
+                        <circle cx="50" cy="50" r="6.5" fill="currentColor"/>
+                        <path d="M42 58 L82 18" stroke="currentColor" stroke-width="9" stroke-linecap="round"/>
+                        <polygon points="60,14 86,14 86,40" fill="currentColor"/>
+                    </svg>
+                </div>
+                <span class="logo-text">Foot<span class="highlight">Base</span></span>
+            </a>
+
+            <!-- Navigation Menu (Rich Shadcn Navigation Menu 06) -->
+            <nav class="nav-links rich-nav-menu">
+                <!-- Dropdown Item 1: Produtos & Módulos -->
+                <div class="nav-menu-item">
+                    <button class="nav-item nav-trigger" id="productsTrigger" aria-expanded="false">
+                        <span>Produtos & Módulos</span>
+                        <i data-lucide="chevron-down" class="chevron-icon"></i>
+                    </button>
+                    <div class="nav-dropdown-content" id="productsDropdown">
+                        <div class="mega-menu-container w-900">
+                            <div class="mega-menu-col col-span-2">
+                                <h6 class="dropdown-category-title">Recursos da Plataforma</h6>
+                                <ul class="mega-menu-grid grid-2cols">
+                                    <li>
+                                        <a href="#marketValues" class="list-item-card">
+                                            <div class="item-title">
+                                                <i data-lucide="credit-card" class="item-icon text-accent"></i>
+                                                <span>Valores de Mercado</span>
+                                            </div>
+                                            <p class="item-desc">Cotações atualizadas e histórico estatístico de passes dos jogadores.</p>
+                                        </a>
+                                    </li>
+                                    <li>
+                                        <a href="#rumorsSection" class="list-item-card">
+                                            <div class="item-title">
+                                                <i data-lucide="zap" class="item-icon text-orange"></i>
+                                                <span>Central de Rumores</span>
+                                            </div>
+                                            <p class="item-desc">Últimas especulações e termômetro do mercado da bola ao vivo.</p>
+                                        </a>
+                                    </li>
+                                    <li>
+                                        <a href="#transfers" class="list-item-card">
+                                            <div class="item-title">
+                                                <i data-lucide="square-power" class="item-icon text-green"></i>
+                                                <span>Transferências</span>
+                                            </div>
+                                            <p class="item-desc">Transações confirmadas, empréstimos e contratações mais recentes.</p>
+                                        </a>
+                                    </li>
+                                    <li>
+                                        <a href="#scouting" class="list-item-card">
+                                            <div class="item-title">
+                                                <i data-lucide="square-check" class="item-icon text-blue"></i>
+                                                <span>Radar de Talentos</span>
+                                            </div>
+                                            <p class="item-desc">Prospecção avançada de jovens promessas e relatórios de scouting.</p>
+                                        </a>
+                                    </li>
+                                    <li>
+                                        <a href="#competitions" class="list-item-card">
+                                            <div class="item-title">
+                                                <i data-lucide="square-chevron-up" class="item-icon text-purple"></i>
+                                                <span>Tabelas & Ligas</span>
+                                            </div>
+                                            <p class="item-desc">Classificação e indicadores dos principais campeonatos mundiais.</p>
+                                        </a>
+                                    </li>
+                                    <li>
+                                        <a href="#compare" class="list-item-card">
+                                            <div class="item-title">
+                                                <i data-lucide="toggle-right" class="item-icon text-cyan"></i>
+                                                <span>Comparador de Elencos</span>
+                                            </div>
+                                            <p class="item-desc">Compare desempenho, estatísticas e valores dos times lado a lado.</p>
+                                        </a>
+                                    </li>
+                                </ul>
+                            </div>
+                            <div class="mega-menu-col divider-left">
+                                <h6 class="dropdown-category-title">Soluções Pro & API</h6>
+                                <ul class="mega-menu-stack">
+                                    <li>
+                                        <a href="#pro" class="list-item-card">
+                                            <div class="item-title">
+                                                <i data-lucide="loader" class="item-icon text-green"></i>
+                                                <span>FootBase PRO</span>
+                                            </div>
+                                            <p class="item-desc">Análise estatística e relatórios para clubes e mídia esportiva.</p>
+                                        </a>
+                                    </li>
+                                    <li>
+                                        <a href="#api" class="list-item-card">
+                                            <div class="item-title">
+                                                <i data-lucide="credit-card" class="item-icon text-accent"></i>
+                                                <span>API de Dados</span>
+                                            </div>
+                                            <p class="item-desc">Integrador de cotações de futebol em tempo real para desenvolvedores.</p>
+                                        </a>
+                                    </li>
+                                    <li>
+                                        <a href="#app" class="list-item-card">
+                                            <div class="item-title">
+                                                <i data-lucide="square-power" class="item-icon text-blue"></i>
+                                                <span>App Mobile</span>
+                                            </div>
+                                            <p class="item-desc">Alertas instantâneos de transferências e notificações no smartphone.</p>
+                                        </a>
+                                    </li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Dropdown Item 2: Soluções & Ligas -->
+                <div class="nav-menu-item">
+                    <button class="nav-item nav-trigger" id="solutionsTrigger" aria-expanded="false">
+                        <span>Soluções & Ligas</span>
+                        <i data-lucide="chevron-down" class="chevron-icon"></i>
+                    </button>
+                    <div class="nav-dropdown-content" id="solutionsDropdown">
+                        <div class="mega-menu-container w-600">
+                            <h6 class="dropdown-category-title">Principais Competições</h6>
+                            <ul class="mega-menu-grid grid-2cols mt-2">
+                                <li>
+                                    <a href="#brasileirao" class="list-item-card">
+                                        <div class="item-title">
+                                            <i data-lucide="square-check" class="item-icon text-green"></i>
+                                            <span>Brasileirão Série A</span>
+                                        </div>
+                                        <p class="item-desc">Cobertura completa das 20 equipes, elencos e cotações da Série A.</p>
+                                    </a>
+                                </li>
+                                <li>
+                                    <a href="#champions" class="list-item-card">
+                                        <div class="item-title">
+                                            <i data-lucide="square-chevron-up" class="item-icon text-blue"></i>
+                                            <span>UEFA Champions League</span>
+                                        </div>
+                                        <p class="item-desc">As potências europeias em detalhe com valores de mercado em tempo real.</p>
+                                    </a>
+                                </li>
+                                <li>
+                                    <a href="#libertadores" class="list-item-card">
+                                        <div class="item-title">
+                                            <i data-lucide="toggle-right" class="item-icon text-orange"></i>
+                                            <span>Copa Libertadores</span>
+                                        </div>
+                                        <p class="item-desc">Acompanhamento dos gigantes da América do Sul e dados de scout.</p>
+                                    </a>
+                                </li>
+                                <li>
+                                    <a href="#premier" class="list-item-card">
+                                        <div class="item-title">
+                                            <i data-lucide="credit-card" class="item-icon text-purple"></i>
+                                            <span>Premier League</span>
+                                        </div>
+                                        <p class="item-desc">A liga mais valiosa do mundo com dados financeiros e estatísticas.</p>
+                                    </a>
+                                </li>
+                                <li>
+                                    <a href="#laliga" class="list-item-card">
+                                        <div class="item-title">
+                                            <i data-lucide="square-power" class="item-icon text-cyan"></i>
+                                            <span>La Liga</span>
+                                        </div>
+                                        <p class="item-desc">Notícias, elencos e estatísticas completas dos clubes espanhóis.</p>
+                                    </a>
+                                </li>
+                                <li>
+                                    <a href="#mundial" class="list-item-card">
+                                        <div class="item-title">
+                                            <i data-lucide="loader" class="item-icon text-green"></i>
+                                            <span>Mundial de Clubes</span>
+                                        </div>
+                                        <p class="item-desc">Notícias e análises de desempenho do futebol global.</p>
+                                    </a>
+                                </li>
+                            </ul>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Direct Nav Links -->
+                <a href="#rumorsSection" class="nav-item nav-link-badge">
+                    <span>Rumores</span>
+                    <span class="live-dot-badge">AO VIVO</span>
+                </a>
+                <a href="#developers" class="nav-item">Desenvolvedores</a>
+            </nav>
+
+            <!-- Search and Action Bar -->
+            <div class="nav-actions">
+                <div class="search-wrapper" id="searchWrapper">
+                    <div class="search-input-box">
+                        <ion-icon name="search-outline" class="search-icon"></ion-icon>
+                        <input type="text" id="searchInput" placeholder="Pesquisar jogador, clube, campeonato..." autocomplete="off">
+                        <kbd class="search-shortcut">⌘K</kbd>
+                        <button class="clear-search-btn" id="clearSearchBtn">
+                            <ion-icon name="close-outline"></ion-icon>
+                        </button>
+                    </div>
+                    
+                    <!-- Autocomplete Search Dropdown -->
+                    <div class="search-results-popup" id="searchResultsPopup">
+                        <div class="search-tabs">
+                            <button class="tab-btn active" data-tab="all">Tudo</button>
+                            <button class="tab-btn" data-tab="players">Jogadores</button>
+                            <button class="tab-btn" data-tab="clubs">Clubes</button>
+                        </div>
+                        <div class="results-content" id="resultsContent">
+                            <!-- Results will be injected by JavaScript -->
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Theme Toggle Switch (Light/Dark Mode) -->
+                <div class="theme-toggle-wrapper" title="Alternar tema Modo Claro / Modo Escuro">
+                    <input type="checkbox" class="theme-checkbox" id="themeToggleCheckbox" aria-label="Alternar tema claro e escuro">
+                </div>
+
+                <!-- User Area / Login -->
+                <button class="login-btn">
+                    <ion-icon name="person-outline" class="btn-icon"></ion-icon>
+                    <span>Entrar</span>
+                </button>
+
+                <!-- Mobile Menu Button -->
+                <button class="mobile-menu-btn" id="mobileMenuBtn">
+                    <i data-lucide="menu"></i>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- Mobile Drawer Menu -->
+    <div class="mobile-drawer" id="mobileDrawer">
+        <div class="drawer-header">
+            <span class="logo-text">Foot<span class="highlight">Base</span></span>
+            <button class="close-drawer-btn" id="closeDrawerBtn">
+                <i data-lucide="x"></i>
+            </button>
+        </div>
+        <nav class="drawer-links">
+            <a href="#marketValues" class="drawer-link active">Produtos & Módulos</a>
+            <a href="#competitions" class="drawer-link">Soluções & Ligas</a>
+            <a href="#rumorsSection" class="drawer-link">Rumores <span class="live-dot-badge">AO VIVO</span></a>
+            <a href="#developers" class="drawer-link">Desenvolvedores</a>
+            <button class="drawer-login-btn">
+                <i data-lucide="user"></i>
+                <span>Entrar</span>
+            </button>
+        </nav>
+    </div>
+
+    <!-- Main Content Area -->
+    <main class="main-content container">
+
+        <!-- Centered Live Market Ticker Capsule -->
+        <div class="ticker-wrapper">
+            <div class="ticker-container">
+                <div class="ticker-label">
+                    <span class="live-pulse"></span>
+                    <span>AO VIVO (MERCADO)</span>
+                </div>
+                <div class="ticker-scroll">
+                    <div class="ticker-track" id="tickerTrack">
+                        <!-- Dynamic live updates injected by JavaScript -->
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Grid Layout: Hero Banner (70%) + Trending Players (30%) -->
+        <div class="hero-grid">
+            
+            <!-- Carousel Slider -->
+            <div class="carousel-container">
+                <div class="carousel-track" id="carouselTrack">
+                    
+                    <!-- Slide 1 -->
+                    <div class="carousel-slide active" style="background-image: linear-gradient(180deg, rgba(11, 15, 25, 0.35) 0%, rgba(11, 15, 25, 0.95) 100%), url('https://images.unsplash.com/photo-1508098682722-e99c43a406b2?auto=format&fit=crop&w=1600&q=80');">
+                        <div class="slide-content">
+                            <div class="badge-wrapper">
+                                <span class="badge badge-accent">Mercado da Bola</span>
+                                <span class="badge badge-time">Hoje, 14:15</span>
+                            </div>
+                            <h2 class="slide-title">Mercado da Bola: As contratações mais caras e bombásticas da temporada 2026/2027</h2>
+                            <p class="slide-description">Com a abertura da janela de transferências europeia, clubes da Premier League e La Liga quebram recordes históricos. Veja o raio-x completo das negociações mais valiosas até agora.</p>
+                            <a href="#" class="slide-cta-btn">
+                                <span>Ver Detalhes</span>
+                                <i data-lucide="arrow-right"></i>
+                            </a>
+                        </div>
+                    </div>
+
+                    <!-- Slide 2 -->
+                    <div class="carousel-slide" style="background-image: linear-gradient(180deg, rgba(11, 15, 25, 0.35) 0%, rgba(11, 15, 25, 0.95) 100%), url('https://images.unsplash.com/photo-1574629810360-7efbbe195018?auto=format&fit=crop&w=1600&q=80');">
+                        <div class="slide-content">
+                            <div class="badge-wrapper">
+                                <span class="badge badge-warning">Rumores Quentes</span>
+                                <span class="badge badge-time">Há 30 min</span>
+                            </div>
+                            <h2 class="slide-title">Negociações avançadas: Haaland é alvo principal de gigante espanhol para 2027</h2>
+                            <p class="slide-description">Fontes exclusivas indicam reuniões secretas em Madri. A multa rescisória astronômica pode ser acionada na próxima janela de verão europeu.</p>
+                            <a href="#" class="slide-cta-btn">
+                                <span>Ler Reportagem</span>
+                                <i data-lucide="arrow-right"></i>
+                            </a>
+                        </div>
+                    </div>
+
+                    <!-- Slide 3 -->
+                    <div class="carousel-slide" style="background-image: linear-gradient(180deg, rgba(11, 15, 25, 0.35) 0%, rgba(11, 15, 25, 0.95) 100%), url('https://images.unsplash.com/photo-1522778119026-d647f0596c20?auto=format&fit=crop&w=1600&q=80');">
+                        <div class="slide-content">
+                            <div class="badge-wrapper">
+                                <span class="badge badge-success">Valores de Mercado</span>
+                                <span class="badge badge-time">Há 2 horas</span>
+                            </div>
+                            <h2 class="slide-title">Nova atualização do Brasileirão: Estrelas jovens disparam em valorização histórica</h2>
+                            <p class="slide-description">Joias das categorias de base de Palmeiras, Grêmio e Flamengo registram valorizações de até 150%. Confira os novos líderes do ranking nacional.</p>
+                            <a href="#" class="slide-cta-btn">
+                                <span>Acessar Ranking</span>
+                                <i data-lucide="arrow-right"></i>
+                            </a>
+                        </div>
+                    </div>
+
+                </div>
+
+                <!-- Slider Controls -->
+                <button class="carousel-control prev-btn" id="prevBtn">
+                    <i data-lucide="chevron-left"></i>
+                </button>
+                <button class="carousel-control next-btn" id="nextBtn">
+                    <i data-lucide="chevron-right"></i>
+                </button>
+
+                <!-- Slider Dots -->
+                <div class="carousel-dots" id="carouselDots">
+                    <span class="dot active" data-index="0"></span>
+                    <span class="dot" data-index="1"></span>
+                    <span class="dot" data-index="2"></span>
+                </div>
+            </div>
+
+            <!-- Sidebar Column (Plantão do Mercado em Destaque) -->
+            <div class="sidebar-column">
+                
+                <!-- Plantão do Mercado -->
+                <div class="sidebar-card full-height-card">
+                    <div class="sidebar-header">
+                        <div class="header-title">
+                            <ion-icon name="flash" class="news-icon"></ion-icon>
+                            <h3>Plantão do Mercado</h3>
+                        </div>
+                        <div class="sidebar-controls">
+                            <span class="live-badge-sm">
+                                <span class="live-pulse-sm"></span>
+                                <span>AO VIVO</span>
+                            </span>
+                        </div>
+                    </div>
+
+                    <div class="news-list" id="sidebarNewsList">
+                        <!-- Market news items will be injected by JavaScript -->
+                    </div>
+                </div>
+
+            </div>
+
+        </div>
+
+        <!-- Live Match Center / Jogos do Dia Section -->
+        <section class="matchday-section">
+            <div class="section-header-modern">
+                <div class="title-with-icon">
+                    <ion-icon name="tv" class="live-tv-icon"></ion-icon>
+                    <h2>CENTRAL DE JOGOS</h2>
+                </div>
+                <div class="league-filter-tabs" id="matchLeagueTabs">
+                    <button class="league-tab active" data-league="all">Todos os Jogos</button>
+                    <button class="league-tab" data-league="brasileirao">Brasileirão</button>
+                    <button class="league-tab" data-league="champions">Champions League</button>
+                    <button class="league-tab" data-league="premier">Premier League</button>
+                    <button class="league-tab" data-league="laliga">La Liga</button>
+                </div>
+            </div>
+
+            <div class="matches-carousel-wrapper">
+                <button class="matches-nav-btn prev" id="matchesPrevBtn" aria-label="Jogos Anteriores">
+                    <i data-lucide="chevron-left"></i>
+                </button>
+                
+                <div class="matches-grid" id="matchesGrid">
+                    <!-- Live match cards dynamically injected by JS -->
+                </div>
+
+                <button class="matches-nav-btn next" id="matchesNextBtn" aria-label="Próximos Jogos">
+                    <i data-lucide="chevron-right"></i>
+                </button>
+            </div>
+        </section>
+
+        <!-- Rumor Mill & Market Updates Grid -->
+        <div class="bottom-grid">
+            
+            <!-- Central de Rumores -->
+            <div class="rumor-mill-section">
+                <div class="section-header-modern">
+                    <div class="title-with-icon">
+                        <ion-icon name="alert-circle-outline" class="fire-icon"></ion-icon>
+                        <h2>CENTRAL DE RUMORES</h2>
+                    </div>
+                    <a href="#" class="see-all-link">Ver todos os rumores <ion-icon name="chevron-forward-outline"></ion-icon></a>
+                </div>
+
+                <div class="rumors-container" id="rumorsContainer">
+                    <!-- Rumor cards will be injected by JavaScript -->
+                </div>
+            </div>
+
+            <!-- Major League Standouts / Market Value & Trending leaders -->
+            <div class="market-leaders-section">
+                <div class="section-header-modern">
+                    <div class="title-with-icon">
+                        <ion-icon name="trophy" class="award-icon"></ion-icon>
+                        <h2>MAIORES  VALORES</h2>
+                    </div>
+                    <a href="#" class="see-all-link">Ver ranking completo <ion-icon name="chevron-forward-outline"></ion-icon></a>
+                </div>
+
+                <div class="leaders-container" id="leadersContainer">
+                    <!-- Leaders cards will be injected by JavaScript -->
+                </div>
+            </div>
+
+        </div>
+
+        <!-- Standings / Tabela de Classificação Section -->
+        <section class="standings-section">
+            <div class="section-header-modern">
+                <div class="title-with-icon">
+                    <ion-icon name="podium" class="trophy-icon"></ion-icon>
+                    <h2>TABELA DE CLASSIFICAÇÃO DAS LIGAS</h2>
+                    <div class="openfootball-sync-badge" id="openfootballSyncBadge" title="Dados de partidas e classificação sincronizados via OpenFootball API">
+                        <span class="sync-dot"></span>
+                        <i data-lucide="refresh-cw" class="sync-icon"></i>
+                        <span class="sync-text">OpenFootball API Sync</span>
+                    </div>
+                </div>
+                <div class="league-filter-tabs" id="standingsLeagueTabs">
+                    <button class="league-tab active" data-league="brasileirao">Brasileirão</button>
+                    <button class="league-tab" data-league="premier">Premier League</button>
+                    <button class="league-tab" data-league="laliga">La Liga</button>
+                    <button class="league-tab" data-league="bundesliga">Bundesliga</button>
+                    <button class="league-tab" data-league="champions">Champions League</button>
+                </div>
+            </div>
+
+            <div class="standings-table-wrapper" id="standingsTableContainer">
+                <!-- Standings table dynamically injected by JS -->
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer-wrapper">
+        <div class="footer-container container">
+            <div class="footer-info">
+                <a href="#" class="logo-area">
+                    <div class="logo-icon">
+                        <svg class="custom-logo-svg" viewBox="0 0 100 100" fill="none" xmlns="http://www.w3.org/2000/svg">
+                            <path d="M50 16 L82 33 L82 70 L50 87 L18 70 L18 33 Z" stroke="currentColor" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>
+                            <polygon points="50,16 82,33 50,50 18,33" fill="currentColor" fill-opacity="0.35"/>
+                            <line x1="50" y1="50" x2="50" y2="87" stroke="currentColor" stroke-width="5"/>
+                            <line x1="50" y1="50" x2="82" y2="70" stroke="currentColor" stroke-width="5"/>
+                            <line x1="50" y1="50" x2="18" y2="70" stroke="currentColor" stroke-width="5"/>
+                            <circle cx="50" cy="87" r="5.5" fill="currentColor"/>
+                            <circle cx="18" cy="70" r="5.5" fill="currentColor"/>
+                            <circle cx="82" cy="70" r="5.5" fill="currentColor"/>
+                            <circle cx="50" cy="50" r="6.5" fill="currentColor"/>
+                            <path d="M42 58 L82 18" stroke="currentColor" stroke-width="9" stroke-linecap="round"/>
+                            <polygon points="60,14 86,14 86,40" fill="currentColor"/>
+                        </svg>
+                    </div>
+                    <span class="logo-text">Foot<span class="highlight">Base</span></span>
+                </a>
+                <p class="footer-description">A maior base de dados de futebol do mundo. Estatísticas, valores de mercado, transferências e rumores detalhados em tempo real.</p>
+            </div>
+            
+            <div class="footer-links-grid">
+                <div class="footer-col">
+                    <h4>Mercado</h4>
+                    <a href="#">Valores de Mercado</a>
+                    <a href="#">Últimas Transferências</a>
+                    <a href="#">Rumores Recentes</a>
+                    <a href="#">Agentes</a>
+                </div>
+                <div class="footer-col">
+                    <h4>Competições</h4>
+                    <a href="#">Champions League</a>
+                    <a href="#">Premier League</a>
+                    <a href="#">La Liga</a>
+                    <a href="#">Brasileirão</a>
+                </div>
+                <div class="footer-col">
+                    <h4>Suporte</h4>
+                    <a href="#">Fale Conosco</a>
+                    <a href="#">Política de Privacidade</a>
+                    <a href="#">Termos de Uso</a>
+                    <a href="#">Sobre Nós</a>
+                </div>
+            </div>
+        </div>
+        <div class="footer-bottom container">
+            <p>&copy; 2026 FootBase. Todos os direitos reservados. Feito com paixão por futebol.</p>
+            <div class="footer-socials">
+                <a href="#" aria-label="Instagram"><ion-icon name="logo-instagram" style="font-size: 1.25rem;"></ion-icon></a>
+                <a href="#" aria-label="Twitter"><ion-icon name="logo-twitter" style="font-size: 1.25rem;"></ion-icon></a>
+                <a href="#" aria-label="YouTube"><ion-icon name="logo-youtube" style="font-size: 1.25rem;"></ion-icon></a>
+            </div>
+        </div>
+    </footer>
+
+
+    <!-- Rich Match Details & Lineups Modal -->
+    <div class="modal-overlay" id="matchModalOverlay">
+        <div class="match-modal">
+            <button class="close-modal-btn" id="closeMatchModal">
+                <i data-lucide="x"></i>
+            </button>
+            
+            <div class="match-modal-header" id="modalScoreboard">
+                <!-- Scoreboard header injected by JS -->
+            </div>
+
+            <!-- Modal Navigation Tabs -->
+            <div class="modal-tabs">
+                <button class="modal-tab-btn active" data-tab="lineups">
+                    <i data-lucide="users"></i> Escalações Táticas
+                </button>
+                <button class="modal-tab-btn" data-tab="stats">
+                    <i data-lucide="bar-chart-2"></i> Estatísticas
+                </button>
+                <button class="modal-tab-btn" data-tab="timeline">
+                    <i data-lucide="clock"></i> Eventos & Gols
+                </button>
+            </div>
+
+            <!-- Modal Content Body -->
+            <div class="modal-body" id="modalBodyContent">
+                <!-- Dynamic Content (Lineups pitch, stats bars, timeline) -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Script File -->
+    <script src="app.js"></script>
+</body>
+</html>
