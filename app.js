@@ -753,15 +753,15 @@ function renderTrendingPlayers() {
             trendClass = 'trend-down';
         }
         
-        const item = document.createElement('div');
+        const item = document.createElement('article');
         item.className = 'trending-item';
         item.innerHTML = `
             <div class="player-rank">#${idx + 1}</div>
-            <img class="player-pic" src="${player.photo}" alt="${player.name}" referrerpolicy="no-referrer" onerror="handleImgErr(this, 'avatar')">
+            <img class="player-pic" src="${player.photo}" alt="Foto de ${player.name}, jogador do ${player.club}" loading="lazy" referrerpolicy="no-referrer" onerror="handleImgErr(this, 'avatar')">
             <div class="player-details">
                 <div class="player-name-wrapper">
                     <span class="player-name">${player.name}</span>
-                    <img class="flag-icon" src="${player.flag}" alt="${player.nation}" referrerpolicy="no-referrer" onerror="handleImgErr(this, 'flag')">
+                    <img class="flag-icon" src="${player.flag}" alt="Bandeira do país ${player.nation}" loading="lazy" referrerpolicy="no-referrer" onerror="handleImgErr(this, 'flag')">
                 </div>
                 <div class="player-club">${player.club}</div>
             </div>
@@ -792,11 +792,11 @@ function renderRumors() {
             barColor = 'var(--accent-orange)';
         }
         
-        const card = document.createElement('div');
+        const card = document.createElement('article');
         card.className = 'rumor-card';
         card.innerHTML = `
             <div class="rumor-player-info">
-                <img class="rumor-player-photo" src="${rumor.playerPhoto}" alt="${rumor.playerName}" referrerpolicy="no-referrer" onerror="handleImgErr(this, 'avatar')">
+                <img class="rumor-player-photo" src="${rumor.playerPhoto}" alt="Foto de ${rumor.playerName}, atleta em especulação no mercado" loading="lazy" referrerpolicy="no-referrer" onerror="handleImgErr(this, 'avatar')">
                 <div class="rumor-player-meta">
                     <div class="rumor-player-name">${rumor.playerName}</div>
                     <div class="rumor-details-sub">
@@ -810,7 +810,7 @@ function renderRumors() {
             <div class="rumor-deal-flow">
                 <div class="club-node origin">
                     <span class="club-name-sm">${rumor.originClub}</span>
-                    <img class="club-logo-sm" src="${rumor.originLogo}" alt="${rumor.originClub}" referrerpolicy="no-referrer" onerror="handleImgErr(this, 'club')">
+                    <img class="club-logo-sm" src="${rumor.originLogo}" alt="Escudo oficial do ${rumor.originClub}" loading="lazy" referrerpolicy="no-referrer" onerror="handleImgErr(this, 'club')">
                 </div>
                 
                 <div class="deal-arrow">
@@ -819,7 +819,7 @@ function renderRumors() {
                 </div>
                 
                 <div class="club-node destiny">
-                    <img class="club-logo-sm" src="${rumor.destinyLogo}" alt="${rumor.destinyClub}" referrerpolicy="no-referrer" onerror="handleImgErr(this, 'club')">
+                    <img class="club-logo-sm" src="${rumor.destinyLogo}" alt="Escudo oficial do ${rumor.destinyClub}" loading="lazy" referrerpolicy="no-referrer" onerror="handleImgErr(this, 'club')">
                     <span class="club-name-sm">${rumor.destinyClub}</span>
                 </div>
             </div>
@@ -860,15 +860,15 @@ function renderMarketLeaders() {
             trendClass = 'trend-down';
         }
 
-        const row = document.createElement('div');
+        const row = document.createElement('article');
         row.className = 'leader-row';
         row.innerHTML = `
             <span class="leader-rank">${idx + 1}</span>
-            <img class="leader-pic" src="${player.photo}" alt="${player.name}" referrerpolicy="no-referrer" onerror="handleImgErr(this, 'avatar')">
+            <img class="leader-pic" src="${player.photo}" alt="Foto de ${player.name}, jogador do ${player.club}" loading="lazy" referrerpolicy="no-referrer" onerror="handleImgErr(this, 'avatar')">
             <div class="leader-name-info">
                 <div style="display: flex; align-items: center; gap: 0.35rem;">
                     <span class="leader-name">${player.name}</span>
-                    <img class="flag-icon" src="${player.flag}" alt="${player.nation}" style="width: 1rem; height: 0.75rem; border-radius: 2px;" referrerpolicy="no-referrer" onerror="handleImgErr(this, 'flag')">
+                    <img class="flag-icon" src="${player.flag}" alt="Bandeira da nacionalidade ${player.nation}" loading="lazy" style="width: 1rem; height: 0.75rem; border-radius: 2px;" referrerpolicy="no-referrer" onerror="handleImgErr(this, 'flag')">
                 </div>
                 <span class="leader-meta">${player.club} | ${player.age} anos</span>
             </div>
@@ -1105,11 +1105,11 @@ function initSearchSystem() {
             const item = document.createElement('div');
             item.className = 'search-result-item';
             item.innerHTML = `
-                <img class="result-avatar" src="${player.photo}" alt="${player.name}">
+                <img class="result-avatar" src="${player.photo}" alt="Foto do jogador ${player.name}" loading="lazy">
                 <div class="result-info">
                     <span class="result-name">${player.name}</span>
                     <div class="result-meta">
-                        <img class="flag-icon" src="${player.flag}" alt="${player.nation}">
+                        <img class="flag-icon" src="${player.flag}" alt="Bandeira do país ${player.nation}" loading="lazy">
                         <span>${player.club}</span>
                     </div>
                 </div>
